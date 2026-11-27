@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вкусно от нашите</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Вкусно от нашите">
+<meta name="theme-color" content="#F4EDDD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Тетрадка: one left-aligned column, max 34rem, left-aligned. Warm paper with grain, black ink, dashed pen rules, pencil portrait, a taped piece of the original. */
+:root{
+  --bg:#F4EDDD; --surface:#FFFDF7; --text:#26221B; --muted:#5C5548; --line:#A2967D;
+  --accent:#26221B; --on-accent:#FFFDF7; --done:#6E6657; --margin:#C8453A; --butter:#EFD27A;
+  --font-display:"Literata",Georgia,serif; --font-body:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+  --radius:10px; --check:1.625rem;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.5 var(--font-body);padding-bottom:7rem;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.col{max-width:34rem;margin:0 auto;padding:0 1.125rem;position:relative}
+.hand{font-family:var(--font-display);font-style:italic;font-weight:500;line-height:1.15}
+
+/* floating bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.bar .col{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem}
+.back{justify-self:start;display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:var(--accent);padding:.6rem .6rem .6rem 0;text-decoration:none}
+.back svg{width:.6rem;height:1rem}
+.mid{display:grid;justify-items:center;align-items:center;min-width:0}
+.mid>*{grid-area:1/1;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1)}
+.site{font:italic 600 1.1rem/1 var(--font-display);color:var(--text);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.2rem}
+.site svg{width:2rem;height:2rem;flex:none;margin-top:-.1rem}
+.bar-title{font:600 1rem/1.5 var(--font-display);opacity:0;transform:translateY(.5rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;pointer-events:none}
+.scrolled .site{opacity:0;transform:translateY(-.5rem)}
+.scrolled .bar-title{opacity:1;transform:none}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--text);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.search-link{justify-self:end;display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.6rem;color:var(--accent)}
+.search-link svg{width:1.35rem;height:1.35rem}
+
+/* head */
+.head{padding:1.25rem 0 0}
+h1{font:600 2.3rem/1.08 var(--font-display);letter-spacing:-0.015em;margin:0;text-wrap:balance}
+.by{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;align-items:center;margin-top:1.25rem}
+.by img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.by .from{font:400 .9375rem/1.3 var(--font-body);color:var(--muted);display:block}
+.by .name{font:italic 600 2rem/1.1 var(--font-display);display:block;margin-top:.2rem}
+.by .initials{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:var(--radius);display:grid;place-items:center;font:italic 600 2.2rem var(--font-display)}
+.meta{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:1.1rem 0 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.meta div{padding:.7rem .5rem;text-align:center}
+.meta div+div{border-left:1px dashed var(--line)}
+.meta dt{font-size:.9375rem;color:var(--muted)}
+.meta dd{margin:.1rem 0 0;font-weight:600}
+
+/* a piece of the handwritten page, taped in */
+.scrap{display:block;width:100%;margin:1.5rem 0 0;position:relative;transform:rotate(-1.2deg);transition:transform .1s ease-out}
+.scrap:active{transform:rotate(-1.2deg) scale(.985)}
+.scrap img{display:block;width:100%;height:8.5rem;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 1px 2px rgba(26,33,64,.18),0 8px 18px rgba(26,33,64,.12)}
+.scrap::before,.scrap::after{content:"";position:absolute;top:-.6rem;width:4.5rem;height:1.4rem;background:color-mix(in srgb,var(--butter) 75%,transparent);z-index:1}
+.scrap::before{left:1rem;transform:rotate(-5deg)}
+.scrap::after{right:1rem;transform:rotate(4deg)}
+.scrap span{position:absolute;right:.5rem;bottom:.5rem;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:99px;padding:.3rem .75rem;font-size:.9375rem;font-weight:600;color:var(--text)}
+
+/* tabs */
+/* tabs: full-width box with a dashed outline; the chosen half is a white card with an ink outline */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;position:relative;border:1.5px dashed var(--line);border-radius:10px;padding:.25rem;margin:2.25rem 0 .5rem}
+.tabs::before{content:"";position:absolute;top:.25rem;bottom:.25rem;left:.25rem;width:calc(50% - .375rem);border-radius:6px;background:var(--surface);border:1.5px solid var(--text);transition:transform .42s cubic-bezier(.2,.9,.25,1)}
+.tabs[data-tab="original"]::before{transform:translateX(calc(100% + .25rem))}
+.tabs button:focus-visible{outline-offset:-3px;outline-width:2px}
+.tabs button{position:relative;padding:.7rem .5rem;font:600 1.15rem/1.2 var(--font-display);color:var(--muted);transition:color .25s,transform .1s ease-out}
+.tabs button:active{transform:scale(.97)}
+.tabs button[aria-selected="true"]{color:var(--text)}
+.panel-in{animation:panel .28s ease-out}
+#hBooks.panel-in li{animation:rise .5s cubic-bezier(.2,.9,.25,1) both}
+#hBooks.panel-in li:nth-child(2){animation-delay:.05s}
+#hBooks.panel-in li:nth-child(3){animation-delay:.1s}
+#hBooks.panel-in li:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(.8rem) scale(.96)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+@keyframes panel{from{opacity:0;transform:translateY(.4rem)}}
+
+section{margin-top:2.5rem;position:relative}
+h2{font:600 1.4rem/1.2 var(--font-display);letter-spacing:-0.01em;margin:0 0 .5rem;display:flex;align-items:baseline;gap:.75rem}
+h2 small{font:400 .9375rem var(--font-body);color:var(--muted);font-variant-numeric:tabular-nums}
+h3{font:600 1rem/1.3 var(--font-body);color:var(--muted);margin:1.25rem 0 .25rem}
+.list{list-style:none;margin:0;padding:0}
+
+/* doodles and handwritten asides in the margin */
+.doodle{position:absolute;right:-.25rem;top:-2.6rem;width:5.75rem;height:auto;pointer-events:none;color:var(--accent)}
+.doodle *{vector-effect:non-scaling-stroke}
+.bye{font-size:1.7rem;font-weight:600;margin:3rem 0 0;display:grid;justify-items:center;gap:.6rem;text-align:center}
+.bye svg{width:2.4rem;height:auto}
+.bye.cheer svg{animation:cheer .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cheer{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-8deg)}100%{transform:scale(1)}}
+
+.row{display:flex;gap:.875rem;align-items:flex-start;width:100%;text-align:left;padding:.8rem 0;border-bottom:1px dashed var(--line);transition:transform .1s ease-out}
+.row:active{transform:scale(.985)}
+.box{flex:none;width:var(--check);height:var(--check);border:2px solid var(--accent);border-radius:7px;margin-top:.05em;display:grid;place-items:center;transition:background .15s}
+.box svg{width:62%;height:62%;stroke:var(--on-accent);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .22s ease-out}
+.row[aria-checked="true"] .box{background:var(--accent);animation:pop .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.8)}}
+.row[aria-checked="true"] .box svg{stroke-dashoffset:0}
+.row[aria-checked="true"] .txt{color:var(--done);text-decoration:line-through;text-decoration-thickness:1px}
+.txt{flex:1;min-width:0;transition:color .25s}
+.plain li{padding:.65rem 0;border-bottom:1px dashed var(--line)}
+
+.step{border-bottom:1px dashed var(--line)}
+.step .row{border-bottom:0}
+.n{font:600 1.05em var(--font-display);margin-right:.15em}
+.step.current .txt{font-weight:600}
+.timer-line{margin:0 0 .9rem calc(var(--check) + .875rem);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.timer-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:99px;background:var(--accent);color:var(--on-accent);font-weight:600;font-variant-numeric:tabular-nums;transition:transform .1s ease-out}
+.timer-btn:active{transform:scale(.96)}
+.timer-btn svg{width:1.1em;height:1.1em}
+.try{font-size:.9375rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.notes{background:var(--surface);border-radius:var(--radius);padding:1rem 1.125rem;border:1px dashed var(--line)}
+.notes p{margin:0 0 .5rem;font-size:.9375rem;color:var(--muted)}
+.notes ul{margin:0;padding-left:1.1rem}
+.notes li{margin:.3rem 0}
+details{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+summary{padding:.9rem 0;font-weight:600;cursor:pointer}
+details p{margin:0 0 .9rem;color:var(--muted)}
+.tools{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem}
+.ghost{padding:.55rem 1rem;border-radius:99px;border:1.5px dashed var(--line);font-weight:600;font-size:.9375rem;transition:transform .1s ease-out}
+.ghost:active{transform:scale(.96)}
+.ghost[aria-pressed="true"]{border-style:solid;border-color:var(--accent)}
+.hint{font-size:.9375rem;color:var(--muted);margin:.6rem 0 0}
+.tools .hint{flex-basis:100%;margin:0}
+.tools .hint:empty{display:none}
+
+.photo{overflow:auto;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);max-height:75vh;margin-top:1rem}
+.photo img{display:block;width:100%;height:auto;max-width:none;cursor:zoom-in;transition:width .4s cubic-bezier(.2,.9,.25,1)}
+.photo.zoom img{width:230%;cursor:zoom-out}
+
+/* home */
+.lead{color:var(--muted);margin:.5rem 0 0;max-width:26rem}
+.home-doodle{position:absolute;right:.5rem;top:.6rem;width:5.5rem;pointer-events:none}
+.home-doodle.left{display:none}
+.chips{display:flex;gap:.5rem;overflow-x:auto;margin:1rem -1.125rem 0;padding:.25rem 1.125rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:.55rem 1rem;border-radius:99px;border:1.5px dashed var(--line);font-weight:600;font-size:.9375rem;transition:transform .1s ease-out,background .2s,color .2s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-style:solid;border-color:var(--accent)}
+.group{font:600 1.4rem/1.2 var(--font-display);margin:2rem 0 0;display:flex;align-items:baseline;gap:.6rem}
+.group small{font:400 .9375rem var(--font-body);color:var(--muted)}
+.who{display:flex;align-items:center;gap:.45rem;margin-top:.35rem;color:var(--muted);font-size:.9375rem}
+.face{flex:none;border-radius:50%;overflow:hidden;background:var(--surface);display:grid;place-items:center;border:1.5px dashed var(--line);font:italic 600 1em var(--font-display);color:var(--text)}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;mix-blend-mode:multiply}
+.face.has{border-style:solid}
+.who .face{width:1.6rem;height:1.6rem;font-size:.7rem}
+.books{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 1rem}
+.books a{display:grid;justify-items:center;text-align:center;text-decoration:none;transition:transform .1s ease-out}
+.books a:active{transform:scale(.97)}
+.books .face{width:min(100%,9rem);aspect-ratio:1;font-size:2.4rem}
+.books b{font:italic 600 1.35rem/1.15 var(--font-display);margin-top:.7rem;display:block}
+.books small{color:var(--muted);font-size:.9375rem}
+.person{display:grid;justify-items:center;text-align:center;padding-top:1.5rem}
+.person .face{width:11rem;height:11rem;font-size:3rem}
+.person .from{font-size:.9375rem;color:var(--muted);margin-top:1rem}
+.person h1{font-style:italic;margin-top:.1rem}
+.empty{padding:1.5rem 0;color:var(--muted)}
+a.by{text-decoration:none;transition:transform .1s ease-out}
+a.by:active{transform:scale(.985)}
+/* recipe list */
+.find{width:100%;font:inherit;color:inherit;padding:.85rem 1rem .85rem 2.9rem;border:1.5px solid var(--muted);border-radius:10px;margin-top:1.25rem;-webkit-appearance:none;appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2326221B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") no-repeat 1rem center/1.2rem}
+.find-wrap{position:relative;margin-top:1.25rem}
+.find-wrap .find{margin-top:0;padding-right:3rem}
+.find::-webkit-search-cancel-button{display:none}
+.find-clear{position:absolute;right:.35rem;top:50%;translate:0 -50%;width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;transition:transform .1s ease-out}
+.find-clear:active{transform:scale(.9)}
+.find-clear svg{width:1.1rem;height:1.1rem;stroke:var(--text);stroke-width:2;stroke-linecap:round;fill:none}
+.why{display:block;margin-top:.3rem;color:var(--muted);font-size:.9375rem}
+.find::placeholder{color:var(--muted);opacity:1}
+.find:focus{outline:0;border-color:var(--text);box-shadow:0 0 0 1.5px var(--text)}
+.cards{list-style:none;padding:0;margin:1rem 0 0}
+.cards a{display:block;padding:.95rem 0;border-bottom:1px dashed var(--line);text-decoration:none}
+.cards b{font:600 1.25rem/1.2 var(--font-display);display:block}
+.cards small{color:var(--muted);font-size:.9375rem}
+
+.foot{margin-top:3.5rem}
+.foot .col{border-top:1px dashed var(--line);padding-top:1.75rem;padding-bottom:1rem;display:grid;justify-items:center;text-align:center;gap:.35rem}
+.foot svg{width:2.4rem;height:auto;margin-bottom:.5rem}
+.has-bye .foot-heart{display:none}
+.has-bye .foot{margin-top:2.25rem}
+.ded{font:italic 500 1.2rem/1.35 var(--font-display);margin:0;max-width:19rem;text-wrap:balance}
+.sig{font-size:.9375rem;color:var(--muted);margin:0}
+/* timer sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 .75rem calc(.75rem + env(safe-area-inset-bottom));transform:translateY(110%);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .25s;pointer-events:none}
+.sheet.on{transform:none;opacity:1;pointer-events:auto}
+.sheet-in{max-width:34rem;margin:0 auto;background:color-mix(in srgb,var(--text) 88%,transparent);color:#fff;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:22px;padding:.9rem 1rem;box-shadow:0 12px 32px rgba(10,15,40,.3)}
+.sheet-top{display:flex;align-items:center;gap:.75rem}
+.clock{font:700 2.3rem/1 var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.sheet-label{flex:1;min-width:0;font-size:.9375rem;opacity:.8;line-height:1.25}
+.sheet-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem}
+.sheet button{display:grid;place-items:center;min-height:2.9rem;padding:.7rem .5rem;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:.9375rem;white-space:nowrap;transition:transform .1s ease-out}
+.sheet button:active{transform:scale(.95)}
+.sheet button svg{width:1.25rem;height:1.25rem;fill:currentColor;display:block}
+.sheet.paused .clock{opacity:.55}
+.sheet.done .sheet-in{background:var(--margin)}
+.sheet.done .sheet-btns{grid-template-columns:1fr 2fr}
+.sheet.done #pause{display:none}
+.sheet.done #stop{background:#fff;color:var(--margin)}
+.flash{position:fixed;inset:0;z-index:9;background:var(--margin);opacity:0;pointer-events:none}
+.flash.on{animation:flash 1.2s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:0}50%{opacity:.4}}
+[hidden]{display:none!important}
+@media (hover:hover) and (pointer:fine){#wake,#wakeHint{display:none}}
+/* desktop: the head is two full blocks (facts left, the handwritten page right); the body is two plain columns that scroll together; the timer moves into the header so it covers nothing */
+@media (min-width:60rem){
+  .col{max-width:68rem;padding:0 2.5rem}
+  h1{font-size:3.6rem}
+  .head{padding-top:2.75rem}
+  .lead{font-size:1.2rem;max-width:32rem}
+  .hhead{text-align:center;padding-top:3.5rem}
+  .hhead .lead{margin-inline:auto}
+  .home-doodle{width:9rem;right:14%;top:3.25rem}
+  .home-doodle.left{display:block;right:auto;left:14%}
+  .find-wrap{max-width:36rem;margin-inline:auto;margin-top:2rem}
+  .tabs{max-width:30rem}
+  .htabs{margin-inline:auto}
+  .chips{justify-content:center;margin-top:1.25rem}
+  .group{margin-top:2.75rem}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem}
+  .books{grid-template-columns:repeat(4,1fr);margin-top:2.5rem}
+  .books .face{width:min(100%,11rem)}
+  .person{padding-top:3rem}
+  .rhead{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:stretch}
+  .rhead .meta{margin-top:1.75rem}
+  .by{grid-template-columns:11rem 1fr;gap:1.5rem;margin-top:2rem}
+  .by .name{font-size:2.6rem}
+  .rhead .scrap{margin:.5rem 0 0;min-height:24rem}
+  .rhead .scrap img{position:absolute;inset:0;height:100%}
+  .rtabs{margin:3rem auto 1rem}
+  #pRecipe:not([hidden]){display:grid;grid-template-columns:22rem 1fr;gap:0 4.5rem;align-items:start}
+  .side{grid-column:1;grid-row:1/3}
+  .steps-sec{grid-column:2;grid-row:1}
+  .notes-sec{grid-column:2;grid-row:2}
+  .tools{grid-column:1/-1;grid-row:3;justify-content:center;margin-top:3.5rem;padding-top:2rem;border-top:1px dashed var(--line)}
+  .bye{grid-row:4}
+  #pOriginal .photo{max-width:46rem;max-height:none;margin:1.5rem auto 0}
+  #pOriginal .hint{text-align:center}
+  #pOriginal section{max-width:46rem;margin-left:auto;margin-right:auto}
+  .bye{margin-top:3rem;grid-column:1/-1}
+  /* timer chip in the header; while it runs, the name and the recipe title fade out, so nothing overlaps and nothing jumps */
+  .mid{transition:opacity .25s}
+  .timing .mid{opacity:0;pointer-events:none}
+  .sheet{left:auto;bottom:auto;top:.45rem;right:calc(max(0px,(100vw - 68rem)/2) + 5.75rem);padding:0;transform:translateY(-140%)}
+  .sheet{top:.3rem}
+  .sheet-in{display:flex;align-items:center;gap:1rem;max-width:none;width:23rem;border-radius:99px;padding:.3rem .35rem .3rem 1.4rem;box-shadow:0 4px 14px rgba(10,15,40,.22)}
+  .sheet-label{display:none}
+  .clock{font-size:1.5rem}
+  .sheet-btns,.sheet.done .sheet-btns{display:flex;gap:.35rem;margin:0;flex:1}
+  .sheet button{min-height:2.1rem;padding:.25rem .5rem;font-size:.9375rem;flex:1}
+  .sheet button svg{width:1.05rem;height:1.05rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pen"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <symbol id="d-bowl" viewBox="0 0 120 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 8 72 33" stroke="#EFD27A" stroke-width="7"/><path d="M88 6 73 32M83 5 69 31"/>
+    <path d="M71 33Q50 34 48 52M71 33Q60 40 53 53M71 33Q70 44 59 54M71 33Q78 44 66 54"/>
+    <path d="M16 62Q60 72 104 62" stroke="#EFD27A" stroke-width="5"/>
+    <path d="M12 48Q60 60 108 48Q105 84 60 88Q15 84 12 48Z"/><path d="M12 48Q60 38 108 48"/><path d="M44 88Q60 94 76 88"/>
+    <path d="M24 72Q30 80 36 82M96 70Q92 79 86 82" stroke-width="1"/></g></symbol>
+  <symbol id="d-pot" viewBox="0 0 120 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="18" r="6" fill="#EFD27A"/><path d="M26 44Q60 12 94 44"/><path d="M22 46Q60 54 98 46Q60 38 22 46Z"/>
+    <path d="M25 48 30 84Q60 92 90 84L95 48"/><path d="M24 54Q8 52 11 63Q14 70 27 66M96 54Q112 52 109 63Q106 70 93 66"/>
+    <circle cx="60" cy="68" r="4" fill="#EFD27A"/><path d="M60 60v-5M60 76v5M52 68h-5M68 68h5M54 62l-3-3M66 62l3-3M54 74l-3 3M66 74l3 3" stroke-width="1.2"/>
+    <path d="M40 66Q44 62 46 68M74 68Q78 62 80 66" stroke-width="1.2"/></g></symbol>
+  <symbol id="d-spoon" viewBox="0 0 120 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 50 104 16" stroke="#EFD27A" stroke-width="7"/><path d="M50 47 102 12M55 54 107 19M102 12Q109 12 107 19"/>
+    <path d="M52 50Q40 44 26 54Q10 68 18 80Q28 90 44 76Q56 64 52 50Z"/><path d="M26 62Q22 70 26 76" stroke-width="1"/></g></symbol>
+  <symbol id="d-heart" viewBox="0 0 60 56"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 50C4 32 8 6 30 20C52 6 56 32 30 50Z" fill="#EFD27A"/><path d="M33 52C10 36 6 12 28 22" stroke-width="1"/></g></symbol>
+  <defs><g id="d-sp"><path d="M0 -4 0 39" stroke="#EFD27A" stroke-width="7"/><path d="M-3 -6 -3.6 40Q0 46 3.6 40L3 -6"/><path d="M-3 -6Q-12 -12 -12 -26Q-12 -42 0 -43Q12 -42 12 -26Q12 -12 3 -6"/><path d="M-6 -33Q-7.5 -22 -3 -16" stroke-width="1"/><circle cx="0" cy="35" r="1.3"/></g></defs>
+  <symbol id="d-logo" viewBox="0 0 100 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50 60) rotate(-28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g><g transform="translate(50 60) rotate(28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g></g><svg x="42" y="4" width="16" height="15" viewBox="0 0 60 56"><use href="#d-heart"/></svg></symbol>
+  <symbol id="d-logo-s" viewBox="0 0 100 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50 60) rotate(-28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g><g transform="translate(50 60) rotate(28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g></g><svg x="40" y="0" width="20" height="19" viewBox="0 0 60 56"><use href="#d-heart"/></svg></symbol>
+</svg>
+
+<div class="bar"><div class="col">
+  <a class="back" href="#recepti" id="back"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1 2 8l6 7"/></svg>Рецепти</a>
+  <span class="mid"><a class="site" href="#recepti"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#d-logo-s"/></svg>Вкусно от нашите</a><span class="bar-title" id="barTitle" aria-hidden="true"></span></span>
+  <a class="search-link" href="#tarsene" aria-label="Търсене"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg></a>
+</div><div class="prog" id="prog"></div></div>
+
+<main id="app"></main>
+
+<footer class="foot"><div class="col">
+  <svg class="foot-heart" viewBox="0 0 60 56" aria-hidden="true"><use href="#d-heart"/></svg>
+  <p class="ded">За нашите две семейства, които вече са едно.</p>
+  <p class="sig">Стели и Никола, декември 2026</p>
+</div></footer>
+
+<div class="flash" id="flash"></div>
+<div class="sheet" id="sheet" role="status" aria-live="polite"><div class="sheet-in">
+  <div class="sheet-top"><span class="clock" id="clock">00:00</span><span class="sheet-label" id="sheetLabel"></span></div>
+  <div class="sheet-btns"><button id="pause" aria-label="Пауза"></button><button id="plus">+1 мин</button><button id="stop" aria-label="Спри таймера"></button></div>
+</div></div>
+
+<script>
+const RECIPES = [{"slug": "kafyav-sos-mama-vence", "title": "Кафяв сос", "author": "mama-vence", "category": "Сосове", "tags": ["сос", "за месо"], "servings": "", "prep_time": "", "cook_time": "5–6 мин", "original": "original.jpg", "source_page": "originals/mama-vence/mama-vence-002.heic", "status": "проверена", "ingredients": [{"title": "", "items": ["отвара от зеленчуци или бульон от месо", "2–3 равни супени лъжици препечено брашно", "масло колкото орех"]}], "tools": [{"title": "", "items": ["тенджера", "тел за разбиване или дървена лъжица"]}], "steps": [{"text": "Разредете препеченото брашно с отварата или бульона, докато се получи умерено гъст сос.", "timer": null}, {"text": "Оставете да ври 5–6 минути.", "timer": {"label": "5–6 мин", "minutes": 5}}, {"text": "Сложете масло колкото орех.", "timer": null}, {"text": "Поднесете към варена или печена птица, или към студено печено свинско.", "timer": null}], "notes": [{"title": "", "items": ["Оригиналът не казва колко отвара или бульон е нужен.", "Лъжиците са супени. Потвърдено е от Мама Венче.", "Списъкът със съдове и уреди е добавен."]}], "originalText": ["С отвара от зеленчуци или бульон от месо се разреждат 2–3 равни лъж. препечено брашно за умерено гъст сос. Оставя се да ври 5–6 мин. Слага му се масло колкото орех. Поднася се към птица (варена или печена) или студ. печено свинско."]}, {"slug": "krem-supa-ot-leshta-mama-vence", "title": "Крем супа от леща", "author": "mama-vence", "category": "Супи", "tags": ["супа", "леща", "постно"], "servings": "", "prep_time": "", "cook_time": "", "original": "original.jpg", "source_page": "originals/mama-vence/mama-vence-002.heic", "status": "проверена", "ingredients": [{"title": "", "items": ["500 г леща", "1 глава лук", "1 глава чесън", "2 супени лъжици брашно", "3–4 супени лъжици олио", "червен пипер", "черен пипер", "сол", "вода за разреждане на запръжката"]}, {"title": "За поднасяне", "items": ["пържени хлебни кубчета или твърдо сварено яйце"]}], "tools": [{"title": "", "items": ["тенджера", "цедка", "тиган"]}], "steps": [{"text": "Нарежете лука на ситно.", "timer": null}, {"text": "Сварете лещата с лука и чесъна.", "timer": null}, {"text": "Когато уври, претрийте я през цедка.", "timer": null}, {"text": "Запържете брашното с олиото.", "timer": null}, {"text": "Прибавете червения и черния пипер.", "timer": null}, {"text": "Разредете запръжката с вода и я изсипете при лещата.", "timer": null}, {"text": "Посолете.", "timer": null}, {"text": "Поднесете с пържени хлебни кубчета или нарязано твърдо сварено яйце.", "timer": null}], "notes": [{"title": "", "items": ["Запръжката се разрежда с вода. Оригиналът не го казва, потвърдено е от Мама Венче.", "Оригиналът не казва колко време се вари лещата.", "Лъжиците са супени. Потвърдено е от Мама Венче.", "Списъкът със съдове и уреди е добавен."]}], "originalText": ["½ кг леща се вари с 1 ситно нарязана глава лук и 1 глава чесън. Когато уври, се претрива през цедка. Запържват се 2 лъж. брашно с 3–4 л. олио. Прибавя се червен и чер пипер. Разрежда се и се изсипва при лещата. Посолява се и се поднася с пържени хлебни кубчета или нарязано тв. св. яйце."]}, {"slug": "sos-beshamel-mama-vence", "title": "Сос „Бешамел“", "author": "mama-vence", "category": "Сосове", "tags": ["сос", "мляко"], "servings": "", "prep_time": "", "cook_time": "6–7 мин", "original": "original.jpg", "source_page": "originals/mama-vence/mama-vence-002.heic", "status": "проверена", "ingredients": [{"title": "", "items": ["3 равни супени лъжици брашно", "3–4 супени лъжици масло", "2½–3 чаши прясно мляко", "сол", "2 жълтъка (по желание)"]}], "tools": [{"title": "", "items": ["тенджера или дълбок тиган", "тел за разбиване или дървена лъжица"]}], "steps": [{"text": "Пригответе светла запръжка от брашното и маслото.", "timer": null}, {"text": "Разредете с млякото. Бъркайте бързо и без прекъсване.", "timer": null}, {"text": "Посолете.", "timer": null}, {"text": "Оставете да ври на слаб огън 6–7 минути.", "timer": {"label": "6–7 мин", "minutes": 6}}, {"text": "По желание прибавете 2 жълтъка.", "timer": null}], "notes": [{"title": "", "items": ["Лъжиците са супени. Потвърдено е от Мама Венче.", "Списъкът със съдове и уреди е добавен."]}], "originalText": ["Приготвя се светла запръжка от 3 равни лъж. брашно и 3–4 л. масло. Разрежда се с 2½–3 чаши пр. мляко, като се бърка бързо и без прекъсване. Посолява се и се оставя да ври 6–7 мин на слаб огън. По желание се прибавят 2 жълтъка."]}, {"slug": "torta-garash-mama-vence", "title": "Торта „Гараш“", "author": "mama-vence", "category": "Десерти", "tags": ["торта", "орехи", "какао"], "servings": "", "prep_time": "", "cook_time": "20 мин", "original": "original.jpg", "source_page": "originals/mama-vence/mama-vence-001.heic", "status": "проверена", "ingredients": [{"title": "", "items": ["6 яйца", "300 г смлени орехи (2 чаени чаши)", "200 г масло", "1½ чаена чаша захар", "3 супени лъжици какао", "малко коняк", "1 ванилия"]}], "tools": [{"title": "", "items": ["2 купи", "миксер или тел за разбиване", "форма за торта", "фурна"]}], "steps": [{"text": "Разбийте жълтъците с 1 чаена чаша захар.", "timer": null}, {"text": "Добавете маслото, какаото и ванилията.", "timer": null}, {"text": "Отделете 1 чаша от сместа за крема.", "timer": null}, {"text": "Към останалата смес добавете орехите и няколко капки коняк.", "timer": null}, {"text": "Разбийте белтъците на сняг с ½ чаена чаша захар и ги добавете към сместа.", "timer": null}, {"text": "Опечете 1–2 кори в умерена фурна за около 20 минути.", "timer": {"label": "20 мин", "minutes": 20}}, {"text": "Покрийте корите с крема.", "timer": null}], "notes": [{"title": "", "items": ["Умерена фурна е около 180°C.", "Списъкът със съдове и уреди е добавен."]}], "originalText": ["6 яйца, 300 г смлени орехи, 200 г масло, 1½ ч. чаша захар, 3 суп. лъж. какао, малко коняк, 1 ванилия.", "Жълтъците се разбиват с 1 ч. чаша захар. След това се добавят маслото, какаото и ванилията. От тази смес се отделя 1 чаша за крем.", "Към останалата смес се добавят орехите (2 чаени чаши) и няколко капки коняк. Добавят се разбитите на сняг белтъци с 0,5 чаена чаша захар. От тази смес се опичат 1–2 кори в умерена фурна ок. 20 мин. Покриват се с крем."]}];
+const PEOPLE = {"baba-miche": {"name": "Баба Миче", "relation": "баба на Никола", "photo": "", "bio": ""}, "baba-leni": {"name": "Баба Лени", "relation": "баба на Стели", "photo": "", "bio": ""}, "mama-vence": {"name": "Мама Венче", "relation": "майка на Никола", "photo": "mama-vence.jpg", "bio": ""}, "mama-lili": {"name": "Мама Лили", "relation": "майка на Стели", "photo": "", "bio": ""}};
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+const CLOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg>';
+const ICON = {pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1.2"/><rect x="11.5" y="3" width="4.5" height="14" rx="1.2"/></svg>', play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.4v13.2a1 1 0 0 0 1.5.9l11-6.6a1 1 0 0 0 0-1.8l-11-6.6A1 1 0 0 0 6 3.4Z"/></svg>', stop:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"/></svg>'};
+function setBtn(id, icon, label){ const b = $(id); b.innerHTML = ICON[icon] || icon; b.setAttribute('aria-label', label); }
+function markTab(){ const tb = $('.tabs'), a = tb && tb.querySelector('[aria-selected="true"]'); if (!a) return; tb.style.setProperty('--x', (a.offsetLeft - 6) + 'px'); tb.style.setProperty('--w', (a.offsetWidth + 12) + 'px'); }
+addEventListener('resize', markTab); if (document.fonts && document.fonts.ready) document.fonts.ready.then(markTab);
+const doodle = id => `<svg class="doodle" viewBox="0 0 120 100" aria-hidden="true"><use href="#d-${id}"/></svg>`;
+let current = null, state = {}, tab = 'recipe', cheered = false;
+const initials = name => name.split(' ').map(w => w[0]).join('').slice(0,2);
+
+let homeView = 'recipes', homeCat = '', homeQ = '';
+/* categories follow the order of a meal; unknown ones go last, by alphabet */
+const CAT_ORDER = ['Предястия', 'Салати', 'Супи', 'Основни ястия', 'Гарнитури', 'Сосове', 'Тестени', 'Десерти', 'Напитки', 'Зимнина'];
+const catRank = c => { const i = CAT_ORDER.indexOf(c); return i < 0 ? CAT_ORDER.length : i; };
+const catsOf = list => [...new Set(list.map(r => r.category))].sort((a, b) => catRank(a) - catRank(b) || a.localeCompare(b, 'bg'));
+const norm = s => String(s).toLowerCase().replace(/[–—\-\/]/g, ' ').replace(/[„“”".,;:()!?⏱]/g, ' ');
+const wordsOf = s => norm(s).split(/\s+/).filter(Boolean);
+const hit = (words, tok) => /^\d+$/.test(tok) ? words.includes(tok) : words.some(w => w.startsWith(tok));
+RECIPES.forEach(r => {
+  r._title = wordsOf(r.title);
+  r._all = wordsOf([r.title, r.category, PEOPLE[r.author].name, r.cook_time, r.prep_time, ...r.tags, ...r.ingredients.flatMap(g => [g.title, ...g.items]), ...r.tools.flatMap(g => g.items), ...r.steps.map(s => s.text)].join(' '));
+});
+function matchRecipe(r, toks){ return toks.every(tk => hit(r._all, tk)); }
+function whyHit(r, toks){
+  const rest = toks.filter(tk => !/^\d+$/.test(tk) && !hit(r._title, tk)); if (!rest.length) return '';
+  const item = r.ingredients.flatMap(g => g.items).find(it => rest.some(tk => hit(wordsOf(it), tk)));
+  return item ? `<span class="why">Съдържа: ${esc(item)}</span>` : '';
+}
+const plural = n => n === 1 ? '1 рецепта' : n + ' рецепти';
+const face = (id, vt) => { const p = PEOPLE[id], cls = vt ? `" style="view-transition-name:face-${id}` : ''; return p.photo ? `<span class="face has${cls}"><img src="img/${id}.jpg" alt=""></span>` : `<span class="face${cls}" aria-hidden="true">${esc(initials(p.name))}</span>`; };
+const card = (r, toks=[]) => `<li><a href="#${r.slug}"><b>${esc(r.title)}</b><span class="who">${face(r.author)}${esc(PEOPLE[r.author].name)}${r.cook_time ? ', ' + esc(r.cook_time) : ''}</span>${whyHit(r, toks)}</a></li>`;
+function chrome(back, backLabel){
+  current = null; $('#barTitle').textContent = ''; $('#prog').style.setProperty('--p', 0); document.body.classList.remove('scrolled', 'has-bye');
+  const b = $('#back'); b.style.visibility = back ? 'visible' : 'hidden'; if (back){ b.href = back; b.lastChild.textContent = backLabel; }
+}
+function renderHome(view, focus){
+  homeView = view; chrome(null);
+  const cats = catsOf(RECIPES);
+  $('#app').innerHTML = `<div class="col"><div class="head hhead">
+    <svg class="home-doodle left" viewBox="0 0 120 100" aria-hidden="true"><use href="#d-bowl"/></svg>
+    <svg class="home-doodle" viewBox="0 0 120 100" aria-hidden="true"><use href="#d-pot"/></svg>
+    <h1>Вкусно<br>от нашите</h1>
+    <p class="lead">Рецепти, писани на ръка от нашите майки и баби.</p>
+    <div class="find-wrap"><input class="find" id="find" type="search" enterkeyhint="search" autocomplete="off" placeholder="Търсете по име или продукт" aria-label="Търсене в рецептите" value="${esc(homeQ)}">
+      <button class="find-clear" id="findClear" aria-label="Изчисти търсенето" ${homeQ ? '' : 'hidden'}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+    <div class="tabs htabs" role="tablist" data-tab="${view === 'books' ? 'original' : 'recipe'}">
+      <button role="tab" data-home="recipes" aria-selected="${view==='recipes'}"><span>Рецепти</span></button>
+      <button role="tab" data-home="books" aria-selected="${view==='books'}"><span>Тетрадки</span></button>
+    </div>
+    <div id="hRecipes" ${view==='recipes'?'':'hidden'}>
+      <div class="chips" id="chips"><button class="chip" data-cat="" aria-pressed="${!homeCat}">Всички</button>${cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${homeCat===c}">${esc(c)}</button>`).join('')}</div>
+      <div id="groups"></div>
+    </div>
+    <div id="hBooks" ${view==='books'?'':'hidden'}>
+      <ul class="books">${Object.keys(PEOPLE).map(id => { const n = RECIPES.filter(r => r.author === id).length;
+        return `<li><a href="#${id}">${face(id, true)}<b>${esc(PEOPLE[id].name)}</b><small>${n ? plural(n) : 'Скоро'}</small></a></li>`; }).join('')}</ul>
+    </div>
+    </div>`;
+  paintHome(); markTab();
+  $('#find').addEventListener('input', e => { homeQ = e.target.value; $('#findClear').hidden = !homeQ; if (homeView !== 'recipes') setHome('recipes'); paintHome(); });
+  $('#findClear').addEventListener('click', () => { homeQ = ''; $('#find').value = ''; $('#findClear').hidden = true; paintHome(); $('#find').focus(); });
+  if (focus) $('#find').focus();
+}
+function paintHome(){
+  const toks = wordsOf(homeQ);
+  const hits = RECIPES.filter(r => (!homeCat || r.category === homeCat) && matchRecipe(r, toks));
+  const cats = catsOf(hits);
+  $('#groups').innerHTML = hits.length ? cats.map(c => { const rs = hits.filter(r => r.category === c);
+      return `<h2 class="group">${esc(c)} <small>${rs.length}</small></h2><ul class="cards">${rs.map(r => card(r, toks)).join('')}</ul>`; }).join('')
+    : `<p class="empty">Няма рецепта с „${esc(homeQ.trim())}“${homeCat ? ' в „' + esc(homeCat) + '“' : ''}. Опитайте с друга дума.</p>`;
+}
+function setHome(v){
+  if (v === homeView) return; homeView = v;
+  $('.tabs').dataset.tab = v === 'books' ? 'original' : 'recipe';
+  document.querySelectorAll('[data-home]').forEach(b => b.setAttribute('aria-selected', b.dataset.home === v)); markTab();
+  $('#hRecipes').hidden = v !== 'recipes'; $('#hBooks').hidden = v !== 'books';
+  const pn = $(v === 'recipes' ? '#hRecipes' : '#hBooks'); pn.classList.remove('panel-in'); void pn.offsetWidth; pn.classList.add('panel-in');
+}
+function renderPerson(id){
+  const p = PEOPLE[id], rs = RECIPES.filter(r => r.author === id);
+  chrome('#tetradki', 'Тетрадки');
+  $('#app').innerHTML = `<div class="col">
+    <div class="person">${face(id, true)}<span class="from">Тетрадката на</span><h1>${esc(p.name)}</h1><span class="lead" style="margin-top:.4rem">${rs.length ? plural(rs.length) : ''}</span></div>
+    ${rs.length ? `<ul class="cards" style="margin-top:1.5rem">${rs.map(r => `<li><a href="#${r.slug}"><b>${esc(r.title)}</b><span class="who">${esc(r.category)}${r.cook_time ? ', ' + esc(r.cook_time) : ''}</span></a></li>`).join('')}</ul>`
+      : `<p class="empty" style="text-align:center">Рецептите от ${esc(p.name)} идват скоро.</p>`}
+  </div>`;
+}
+
+function rowsHtml(groups, kind){
+  let i = 0;
+  return groups.map(g => (g.title ? `<h3>${esc(g.title)}</h3>` : '') + `<ul class="list">` + g.items.map(t => {
+    const id = kind + (i++);
+    return `<li><button class="row" role="checkbox" aria-checked="${!!state[id]}" data-id="${id}"><span class="box">${CHECK}</span><span class="txt">${esc(t)}</span></button></li>`;
+  }).join('') + `</ul>`).join('');
+}
+
+function renderRecipe(r){
+  current = r; state = store.get('cookbook-check-' + r.slug, {}); $('#back').href = '#recepti'; $('#back').lastChild.textContent = 'Рецепти';
+  const p = PEOPLE[r.author];
+  $('#back').style.visibility = 'visible'; $('#barTitle').textContent = r.title; cheered = true; document.body.classList.add('has-bye');
+  const meta = [['Категория', r.category], r.cook_time && ['Готвене', r.cook_time], r.prep_time && ['Подготовка', r.prep_time], r.servings && ['Порции', r.servings]].filter(Boolean);
+  $('#app').innerHTML = `
+  <div class="col"><div class="head rhead"><div>
+    <h1 id="title">${esc(r.title)}</h1>
+    <dl class="meta">${meta.map(m => `<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
+    <a class="by" href="#${esc(r.author)}">
+      ${p.photo ? `<img src="img/${esc(r.author)}.jpg" alt="Портрет на ${esc(p.name)}, рисунка с молив">` : `<span class="initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
+      <p style="margin:0"><span class="from">от тетрадката на</span><span class="name">${esc(p.name)}</span></p>
+    </a></div>
+    <button class="scrap" id="scrap"><img src="img/${r.slug}.jpg" alt="Начало на ръкописната рецепта"><span>Вижте оригинала</span></button>
+  </div>
+    <div class="tabs rtabs" role="tablist" data-tab="${tab}">
+      <button role="tab" data-tab="recipe" aria-selected="${tab==='recipe'}"><span>Рецепта</span></button>
+      <button role="tab" data-tab="original" aria-selected="${tab==='original'}"><span>Оригинал</span></button>
+    </div>
+    <div id="pRecipe" ${tab==='recipe'?'':'hidden'}>
+      <div class="side"><section>${doodle('bowl')}<h2>Съставки</h2>${rowsHtml(r.ingredients, 'i')}</section>
+      <section><h2>Необходими съдове и уреди</h2><ul class="list plain">${r.tools.flatMap(g => g.items).map(t => `<li>${esc(t)}</li>`).join('')}</ul></section></div>
+      <section class="steps-sec">${doodle('pot')}<h2>Стъпки <small id="progress"></small></h2><ol class="list" id="steps">${r.steps.map((s, n) => `
+        <li class="step"><button class="row" role="checkbox" aria-checked="${!!state['s'+n]}" data-id="s${n}"><span class="box">${CHECK}</span><span class="txt"><b class="n">${n+1}.</b> ${esc(s.text)}</span></button>
+        ${s.timer ? `<div class="timer-line"><button class="timer-btn" data-sec="${s.timer.minutes*60}" data-step="${n+1}">${CLOCK}Пусни таймер, ${esc(s.timer.label)}</button><button class="try" data-sec="10" data-step="${n+1}">Проба с 10 секунди</button></div>` : ''}</li>`).join('')}</ol></section>
+      <div class="tools">
+        <button class="ghost" id="reset">Изчисти всички отметки</button>
+        <button class="ghost" id="wake" aria-pressed="false">Дръж екрана включен</button>
+        <p class="hint" id="wakeHint"></p>
+      </div>
+      <section class="notes-sec"><h2>Бележки</h2><div class="notes"><p>Добавени при преписването. Не са в оригинала.</p><ul>${r.notes.flatMap(g => g.items).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+      <p class="hand bye" id="bye"><svg viewBox="0 0 60 56" aria-hidden="true"><use href="#d-heart"/></svg>Да ви е сладко!</p>
+    </div>
+    <div id="pOriginal" ${tab==='original'?'':'hidden'}>
+      <div class="photo" id="photo"><img src="img/${r.slug}.jpg" alt="Ръкописната рецепта за ${esc(r.title)}, написана от ${esc(p.name)}"></div>
+      <p class="hint">Докоснете снимката, за да я увеличите.</p>
+      <section><details><summary>Оригинален текст, преписан</summary>${r.originalText.map(t => `<p>${esc(t)}</p>`).join('')}</details></section>
+    </div>
+  </div>`;
+  update(); markTab(); requestWake(true);
+}
+
+function setTab(t){ if (t === tab) return; $('.tabs').dataset.tab = t; const pn = $(t === 'recipe' ? '#pRecipe' : '#pOriginal'); pn.classList.remove('panel-in'); void pn.offsetWidth; pn.classList.add('panel-in'); tab = t; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); markTab(); $('#pRecipe').hidden = t !== 'recipe'; $('#pOriginal').hidden = t !== 'original'; }
+function update(){
+  if (!current) return;
+  const steps = [...document.querySelectorAll('#steps .row')];
+  const done = steps.filter(b => b.getAttribute('aria-checked') === 'true').length;
+  $('#progress').textContent = done ? `${done} от ${steps.length} готови` : '';
+  $('#prog').style.setProperty('--p', steps.length ? done/steps.length : 0);
+  const all = steps.length && done === steps.length;
+  if (all && !cheered){ const b = $('#bye'); b.classList.remove('cheer'); void b.offsetWidth; b.classList.add('cheer'); }
+  cheered = all;
+  let found = false;
+  steps.forEach(b => { const cur = !found && b.getAttribute('aria-checked') !== 'true'; if (cur) found = true; b.parentElement.classList.toggle('current', cur); });
+}
+
+$('#app').addEventListener('click', e => {
+  const hv = e.target.closest('[data-home]'); if (hv){ setHome(hv.dataset.home); return; }
+  const ch = e.target.closest('.chip'); if (ch){ homeCat = ch.dataset.cat; document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b === ch)); paintHome(); return; }
+  if (!current) return;
+  const row = e.target.closest('.row');
+  if (row){ const on = row.getAttribute('aria-checked') !== 'true'; row.setAttribute('aria-checked', on); state[row.dataset.id] = on; try { navigator.vibrate && navigator.vibrate(8); } catch(e){} store.set('cookbook-check-' + current.slug, state); update(); return; }
+  const t = e.target.closest('[data-tab]'); if (t){ setTab(t.dataset.tab); return; }
+  const tm = e.target.closest('[data-sec]'); if (tm){ startTimer(+tm.dataset.sec, `Стъпка ${tm.dataset.step}, ${current.title}`); return; }
+  if (e.target.closest('#scrap')){ setTab('original'); $('.tabs').scrollIntoView({behavior:'smooth'}); return; }
+  if (e.target.closest('#photo')){ $('#photo').classList.toggle('zoom'); return; }
+  if (e.target.closest('#reset')){ state = {}; store.set('cookbook-check-' + current.slug, state); document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-checked', 'false')); update(); return; }
+  if (e.target.closest('#wake')){ wakeLock ? releaseWake() : requestWake(false); }
+});
+
+/* timer: counts to an end time, so it stays correct when the phone sleeps */
+let endAt = 0, leftMs = 0, paused = false, tick = null, alarm = null, audio = null, label = '';
+const sheet = $('#sheet');
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+function startTimer(sec, text){
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch(e){}
+  stopAlarm(); label = text; paused = false; endAt = Date.now() + sec*1000;
+  sheet.className = 'sheet on'; document.body.classList.add('timing'); $('#sheetLabel').textContent = label; setBtn('#pause','pause','Пауза'); setBtn('#stop','stop','Спри таймера');
+  clearInterval(tick); tick = setInterval(paint, 250); paint();
+}
+function paint(){
+  const left = paused ? Math.ceil(leftMs/1000) : Math.max(0, Math.ceil((endAt - Date.now())/1000));
+  $('#clock').textContent = fmt(left);
+  if (left === 0 && !paused && !sheet.classList.contains('done')){
+    clearInterval(tick); sheet.classList.add('done'); $('#sheetLabel').textContent = 'Времето изтече. ' + label; setBtn('#stop','Готово','Готово');
+    $('#flash').classList.add('on'); ring(); let n = 0; alarm = setInterval(() => { if (++n > 40) stopAlarm(); else ring(); }, 2200);
+  }
+}
+function ring(){
+  try { navigator.vibrate && navigator.vibrate([300,150,300,150,300]); } catch(e){}
+  if (!audio) return;
+  try { for (let i = 0; i < 3; i++){ const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audio.destination);
+    const t = audio.currentTime + i*0.4; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.3); o.start(t); o.stop(t+0.32); } } catch(e){}
+}
+function stopAlarm(){ clearInterval(alarm); alarm = null; $('#flash').classList.remove('on'); try { navigator.vibrate && navigator.vibrate(0); } catch(e){} }
+$('#pause').addEventListener('click', () => {
+  if (paused){ paused = false; endAt = Date.now() + leftMs; setBtn('#pause','pause','Пауза'); }
+  else { paused = true; leftMs = Math.max(0, endAt - Date.now()); setBtn('#pause','play','Продължи'); }
+  sheet.classList.toggle('paused', paused); paint();
+});
+$('#plus').addEventListener('click', () => {
+  if (sheet.classList.contains('done')){ stopAlarm(); sheet.classList.remove('done'); $('#sheetLabel').textContent = label; setBtn('#stop','stop','Спри таймера'); endAt = Date.now() + 60000; paused = false; clearInterval(tick); tick = setInterval(paint, 250); }
+  else if (paused) leftMs += 60000; else endAt += 60000;
+  paint();
+});
+$('#stop').addEventListener('click', () => { clearInterval(tick); stopAlarm(); sheet.classList.remove('on'); document.body.classList.remove('timing'); });
+
+/* keep the screen on while a recipe is open */
+let wakeLock = null;
+async function requestWake(silent){
+  const btn = $('#wake'), hint = $('#wakeHint'); if (!btn || matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  try { wakeLock = await navigator.wakeLock.request('screen'); btn.setAttribute('aria-pressed','true'); btn.textContent = 'Екранът остава включен'; hint.textContent = '';
+    wakeLock.addEventListener('release', () => { wakeLock = null; if ($('#wake')){ $('#wake').setAttribute('aria-pressed','false'); $('#wake').textContent = 'Дръж екрана включен'; } });
+  } catch(e){ wakeLock = null; if (!silent) hint.textContent = 'В този преглед екранът не може да се държи включен. На истинския сайт ще работи.'; }
+}
+function releaseWake(){ try { wakeLock && wakeLock.release(); } catch(e){} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current && !wakeLock) requestWake(true); });
+
+addEventListener('scroll', () => { const h = $('#title'); document.body.classList.toggle('scrolled', !!current && !!h && h.getBoundingClientRect().bottom < 52); }, {passive:true});
+
+function show(){
+  const slug = location.hash.slice(1);
+  const r = RECIPES.find(x => x.slug === slug);
+  if (r){ tab = 'recipe'; renderRecipe(r); } else if (PEOPLE[slug]) renderPerson(slug); else renderHome(slug === 'tetradki' ? 'books' : 'recipes', slug === 'tarsene');
+  scrollTo(0,0);
+}
+let first = true;
+function route(){
+  const calm = first || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches; first = false;
+  if (calm) return show();
+  try { document.startViewTransition(show); } catch(e){ show(); }
+}
+addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
