@@ -6,7 +6,8 @@
 <title>Вкусно от нашите</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Вкусно от нашите">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Вкусно">
 <meta name="theme-color" content="#F4EDDD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,8 +37,8 @@ a{color:inherit}
 .back svg{width:.6rem;height:1rem}
 .mid{display:grid;justify-items:center;align-items:center;min-width:0}
 .mid>*{grid-area:1/1;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1)}
-.site{font:italic 600 1.1rem/1 var(--font-display);color:var(--text);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.2rem}
-.site svg{width:2rem;height:2rem;flex:none;margin-top:-.1rem}
+.site{font:italic 600 1.1rem/1 var(--font-display);color:var(--text);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem}
+.site svg{width:2.3rem;height:1.76rem;flex:none;margin-top:-.45rem}
 .bar-title{font:600 1rem/1.5 var(--font-display);opacity:0;transform:translateY(.5rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;pointer-events:none}
 .scrolled .site{opacity:0;transform:translateY(-.5rem)}
 .scrolled .bar-title{opacity:1;transform:none}
@@ -287,14 +288,13 @@ a.by:active{transform:scale(.985)}
     <path d="M52 50Q40 44 26 54Q10 68 18 80Q28 90 44 76Q56 64 52 50Z"/><path d="M26 62Q22 70 26 76" stroke-width="1"/></g></symbol>
   <symbol id="d-heart" viewBox="0 0 60 56"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 50C4 32 8 6 30 20C52 6 56 32 30 50Z" fill="#EFD27A"/><path d="M33 52C10 36 6 12 28 22" stroke-width="1"/></g></symbol>
-  <defs><g id="d-sp"><path d="M0 -4 0 39" stroke="#EFD27A" stroke-width="7"/><path d="M-3 -6 -3.6 40Q0 46 3.6 40L3 -6"/><path d="M-3 -6Q-12 -12 -12 -26Q-12 -42 0 -43Q12 -42 12 -26Q12 -12 3 -6"/><path d="M-6 -33Q-7.5 -22 -3 -16" stroke-width="1"/><circle cx="0" cy="35" r="1.3"/></g></defs>
-  <symbol id="d-logo" viewBox="0 0 100 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50 60) rotate(-28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g><g transform="translate(50 60) rotate(28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g></g><svg x="42" y="4" width="16" height="15" viewBox="0 0 60 56"><use href="#d-heart"/></svg></symbol>
-  <symbol id="d-logo-s" viewBox="0 0 100 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50 60) rotate(-28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g><g transform="translate(50 60) rotate(28) scale(.9) translate(0 -14)"><use href="#d-sp"/></g></g><svg x="40" y="0" width="20" height="19" viewBox="0 0 60 56"><use href="#d-heart"/></svg></symbol>
+  <symbol id="d-logo" viewBox="0 0 100 100"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58Q50 63 78 58" stroke="#EFD27A" stroke-width="6"/><path d="M15 60Q17 80 30 84Q50 89 70 84Q83 80 85 60"/><path d="M34 85 35 89Q50 92 65 89 66 85"/><path d="M15 62Q6 61 8 67Q10 71 18 70M85 62Q94 61 92 67Q90 71 82 70"/><path d="M24 78Q30 84 37 85M76 78Q70 84 63 85" stroke-width="1"/><path d="M14 58Q50 66 86 58Q50 50 14 58Z"/><path d="M31 57Q34 54 37 57M47 59Q50 56 53 59M62 57Q65 54 68 57" stroke-width="1"/><path d="M17 71Q50 80 83 71" stroke-width="1"/><path d="M50 50C50 45 38 43 38 35C38 28 47 27 50 33C53 27 62 28 62 35C62 43 50 45 50 50Z" fill="#EFD27A"/></g></symbol>
+  <symbol id="d-logo-s" viewBox="3 23 94 72"><g filter="url(#pen)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58Q50 63 78 58" stroke="#EFD27A" stroke-width="7"/><path d="M15 60Q17 80 30 84Q50 89 70 84Q83 80 85 60"/><path d="M34 85 35 89Q50 92 65 89 66 85"/><path d="M15 62Q6 61 8 67Q10 71 18 70M85 62Q94 61 92 67Q90 71 82 70"/><path d="M14 58Q50 66 86 58Q50 50 14 58Z"/><path d="M50 50C50 45 38 43 38 35C38 28 47 27 50 33C53 27 62 28 62 35C62 43 50 45 50 50Z" fill="#EFD27A"/></g></symbol>
 </svg>
 
 <div class="bar"><div class="col">
   <a class="back" href="#recepti" id="back"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1 2 8l6 7"/></svg>Рецепти</a>
-  <span class="mid"><a class="site" href="#recepti"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#d-logo-s"/></svg>Вкусно от нашите</a><span class="bar-title" id="barTitle" aria-hidden="true"></span></span>
+  <span class="mid"><a class="site" href="#recepti"><svg viewBox="0 0 94 72" aria-hidden="true"><use href="#d-logo-s"/></svg>Вкусно от нашите</a><span class="bar-title" id="barTitle" aria-hidden="true"></span></span>
   <a class="search-link" href="#tarsene" aria-label="Търсене"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg></a>
 </div><div class="prog" id="prog"></div></div>
 
